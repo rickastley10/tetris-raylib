@@ -169,7 +169,14 @@ void reset_shape(int shape, int (&piece)[8]){
 }
 
 void pause(){
-
+    SetTargetFPS(10);
+    
+    while (!IsKeyPressed(KEY_SPACE)){
+        BeginDrawing();
+        DrawText("PAUSED", 200, 100, 20, WHITE);
+        EndDrawing();
+    }
+    
 }
 
 
@@ -234,7 +241,7 @@ int main(){
     while (!WindowShouldClose())
     {
 
-        if(IsKeyDown(KEY_ESCAPE) || IsKeyDown(KEY_ENTER) || IsKeyDown(KEY_GRAVE)){//escape
+        if(IsKeyPressed(KEY_ESCAPE) || IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_GRAVE)){//escape
             break;
         }
         done=0;
@@ -407,7 +414,7 @@ int main(){
         
 
 
-        if(IsKeyDown(KEY_SPACE)){
+        if(IsKeyPressed(KEY_SPACE)){
             pause();
         }
 
