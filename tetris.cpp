@@ -234,7 +234,7 @@ int main(){
     while (!WindowShouldClose())
     {
 
-        if(IsKeyDown(KEY_ESCAPE)){//escape
+        if(IsKeyDown(KEY_ESCAPE) || IsKeyDown(KEY_ENTER) || IsKeyDown(KEY_GRAVE)){//escape
             break;
         }
         done=0;
@@ -251,17 +251,17 @@ int main(){
             if(done==1){break;}
         }done=0;
 
-        if(IsKeyDown(KEY_ESCAPE)){
+        if(IsKeyDown(KEY_KP_1)){
             size=1;
         }
-        if(IsKeyDown(KEY_ESCAPE)){
+        if(IsKeyDown(KEY_KP_2)){
             size=2;
         }
-        if(IsKeyDown(KEY_ESCAPE)){
+        if(IsKeyDown(KEY_KP_3)){
             size=3;
         }
 
-        if(IsKeyDown(KEY_RIGHT)){
+        if(IsKeyDown(KEY_RIGHT) || IsKeyDown(KEY_D) || IsKeyDown(KEY_L)){
 
             if(colision(grid, piece, center_x, center_y, 1, 0, shape)==0){
                 clear_piece(grid, piece, center_x, center_y, 0);
@@ -270,7 +270,7 @@ int main(){
 
         }
         
-        if(IsKeyDown(KEY_LEFT)){
+        if(IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_A) || IsKeyDown(KEY_J)){
 
                         if(colision(grid, piece, center_x, center_y, -1, 0, shape)==0){
                             clear_piece(grid, piece, center_x, center_y, 0);
@@ -281,7 +281,7 @@ int main(){
 
         //   ROTATE
         done=0;
-        if(IsKeyPressed(KEY_UP)){
+        if(IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W) || IsKeyPressed(KEY_I)){
 
             done = 0;
             for(int y = 0; y < 20; y++){
@@ -367,7 +367,7 @@ int main(){
             }
         }
 
-        if(IsKeyDown(KEY_DOWN)){
+        if(IsKeyDown(KEY_DOWN) || IsKeyDown(KEY_S) || IsKeyDown(KEY_K)){
             timer=0;
         }
         
